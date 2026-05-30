@@ -51,7 +51,9 @@ public class HandMapRenderer {
     }
 
     private static boolean isMap(ItemStack s) {
-        return s.getItem() == ModItems.VIKING_MAP.get();
+        // isPresent() guards against the registry being rolled back when connected to a
+        // server that doesn't have this mod (avoids "Registry Object not present").
+        return ModItems.VIKING_MAP.isPresent() && s.getItem() == ModItems.VIKING_MAP.get();
     }
 
     @SubscribeEvent
@@ -61,7 +63,7 @@ public class HandMapRenderer {
         if (player == null) return;
 
         ItemStack stack = event.getItemStack();
-        if (stack.getItem() != ModItems.VIKING_MAP.get()) return;
+        if (!isMap(stack)) return;
 
         // Keep the map texture fresh every frame (no HUD overlay builds it anymore).
         String mapId = MapDataHelper.getMapId(stack);

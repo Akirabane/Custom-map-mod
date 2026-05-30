@@ -86,6 +86,15 @@ com.vikingmap
 
 ---
 
+## 📝 Changelog
+
+### 1.0.2
+- **Correction crash serveur dédié** : l'item référençait une classe client (`Screen`) à l'enregistrement, ce qui empêchait le serveur de démarrer. Le code client est désormais isolé et chargé uniquement côté client.
+- Durcissement du rendu en main : plus de crash si connecté à un serveur sans le mod.
+
+### 1.0.0
+- Version initiale : carte en main, fog of war par carte, grande carte zoom/pan, marqueurs.
+
 ## 📜 Licence
 
 **CC BY-NC-ND 4.0** — Attribution, pas d'utilisation commerciale, pas de modification.
