@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# Eclipse
+*.launch
+.classpath
+.project
+.settings/
+bin/
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Forge / MCP
+run/
+runs/
+run-data/
+logs/
+mcmodsrepo/
+
+# OS
+.DS_Store
+Thumbs.db
